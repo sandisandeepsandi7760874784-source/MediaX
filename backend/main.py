@@ -71,6 +71,12 @@ def download_media_api(request: MediaRequest):
             detail="Unable to connect to the external website."
         )
 
+    except HTTPError:
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to connect to the external website."
+        )
+
     except OSError:
         raise HTTPException(
             status_code=500,
@@ -89,4 +95,8 @@ def view_downloaded_file(filename: str):
     if not file_path.is_file():
         raise HTTPException(status_code=404, detail="File not found.")
 
-    return FileResponse(file_path)
+    return FileResponse(
+        path=file_path,
+        filename=filename,
+        content_disposition_type="attachment"
+    )

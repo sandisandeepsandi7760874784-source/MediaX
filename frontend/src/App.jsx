@@ -41,11 +41,21 @@ function App() {
 
     try {
       const response = await axios.post(`${API}/download`, { url });
+      const download = response.data;
 
       setResult(previous => ({
         ...previous,
-        download: response.data
+        download,
+        downloadError: null
       }));
+
+      // Ask the browser to download the file to the user's device.
+      const link = document.createElement("a");
+      link.href = `${API}/files/${encodeURIComponent(download.filename)}`;
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     } catch (error) {
       setResult(previous => ({
         ...previous,
@@ -62,13 +72,11 @@ function App() {
     ? `${API}/files/${encodeURIComponent(result.download.filename)}`
     : null;
 
-  const isImage = result?.download?.filename
-    ? /\.(jpg|jpeg|png|gif|webp)$/i.test(result.download.filename)
-    : false;
+  const filename = result?.download?.filename || "";
 
-  const isVideo = result?.download?.filename
-    ? /\.(mp4|webm)$/i.test(result.download.filename)
-    : false;
+  const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(filename);
+  const isVideo = /\.(mp4|webm)$/i.test(filename);
+  const isAudio = /\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(filename);
 
   return (
     <div className="app">
@@ -89,7 +97,7 @@ function App() {
           <span>One Platform.</span>
         </h1>
 
-        <p>Analyze and download supported image and video URLs.</p>
+        <p>Analyze and download supported image, video and audio URLs.</p>
 
         <div className="url-box">
           <input
@@ -161,13 +169,23 @@ function App() {
                   />
                 )}
 
-                <p>File: {result.download.filename}</p>
-                <p>Saved to: {result.download.saved_to}</p>
+                {isAudio && (
+                  <audio
+                    src={previewUrl}
+                    controls
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      maxWidth: "500px",
+                      margin: "20px auto"
+                    }}
+                  />
+                )}
 
-                <a
-                  href={previewUrl}
-                  download={result.download.filename}
-                >
+                <p>File: {filename}</p>
+                <p>Your browser should save this file in your Downloads folder.</p>
+
+                <a href={previewUrl}>
                   Download File Again
                 </a>
               </div>
