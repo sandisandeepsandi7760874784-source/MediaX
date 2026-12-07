@@ -15,12 +15,26 @@ ALLOWED_HOSTS = {
 }
 
 ALLOWED_TYPES = {
+    # Images
     "image/jpeg": ".jpg",
     "image/png": ".png",
     "image/gif": ".gif",
     "image/webp": ".webp",
+
+    # Videos
     "video/mp4": ".mp4",
-    "video/webm": ".webm"
+    "video/webm": ".webm",
+
+    # Audio
+    "audio/mpeg": ".mp3",
+    "audio/mp3": ".mp3",
+    "audio/wav": ".wav",
+    "audio/x-wav": ".wav",
+    "audio/ogg": ".ogg",
+    "audio/mp4": ".m4a",
+    "audio/x-m4a": ".m4a",
+    "audio/aac": ".aac",
+    "audio/flac": ".flac"
 }
 
 MAX_FILE_SIZE = 50 * 1024 * 1024
