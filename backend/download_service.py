@@ -11,7 +11,8 @@ ALLOWED_HOSTS = {
     "www.w3.org",
     "www.w3schools.com",
     "interactive-examples.mdn.mozilla.net",
-    "images.unsplash.com"
+    "images.unsplash.com",
+    "www.soundhelix.com"
 }
 
 ALLOWED_TYPES = {
@@ -57,7 +58,7 @@ def download_media(url: str):
     download_folder = Path.home() / "Downloads" / "MediaX"
     download_folder.mkdir(parents=True, exist_ok=True)
 
-    with httpx.Client(timeout=20, follow_redirects=False) as client:
+    with httpx.Client(timeout=30, follow_redirects=False) as client:
         with client.stream("GET", url) as response:
             response.raise_for_status()
 
